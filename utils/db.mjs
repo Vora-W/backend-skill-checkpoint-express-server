@@ -4,7 +4,7 @@ const { Pool } = pg.default;
 
 const connectionPool = new Pool({
   connectionString:
-    "postgresql://your-db-username:your-db-password@localhost:5432/your-db-name",
+    "postgresql://postgres:ehIPHM8jgq0rGx9@localhost:5432/questions-test",
 });
 
 export default connectionPool;
