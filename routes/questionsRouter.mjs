@@ -149,6 +149,11 @@ questionsRouter.delete("/:questionId", async (req, res) => {
   try {
     const questionIdFromClient = req.params.questionId;
 
+   // Delete all answers related to this question before deleting the question
+    await connectionPool.query("DELETE FROM answers WHERE question_id = $1", [
+      questionIdFromClient,
+    ]);
+    
     const result = await connectionPool.query(
       "DELETE FROM questions WHERE id = $1",
       [questionIdFromClient],
@@ -161,7 +166,8 @@ questionsRouter.delete("/:questionId", async (req, res) => {
     }
 
     return res.status(200).json({
-      message: "Question post has been deleted successfully.",
+      message:
+        "Question post and all answers for the question have been deleted successfully.",
     });
   } catch (error) {
     console.error("Question deletion failed:", error);
